@@ -16,7 +16,7 @@ document.addEventListener('DOMContentLoaded', () => {
             } else {
                 textElement.innerHTML += introMessage.charAt(i);
                 i++;
-                setTimeout(typeWriter, 30);
+                setTimeout(typeWriter, 80);
             }
         } else {
             nextBtn.classList.add('show');
@@ -160,6 +160,15 @@ document.addEventListener('DOMContentLoaded', () => {
         }, 500);
     });
 
+    btnRestartFinal.addEventListener('click', () => {
+        // 1. Detenemos la música
+        bgMusic.pause();
+        bgMusic.currentTime = 0;
+
+        // 2. Recargamos la página de la forma más segura para móviles
+        window.location.href = window.location.href;
+    });
+
     // 2. FUNCIÓN PARA IR A LA FOTO FINAL (Con animación y corazones)
     function showFinalPhoto() {
         // Animación del trozo: se encoge y gira (como si se lo comieran)
@@ -215,4 +224,17 @@ document.addEventListener('DOMContentLoaded', () => {
             }, 5000);
         }, 300);
     }
+
+    // --- 9. Pausar música al salir de la página ---
+    document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+            // Si la página se oculta (cambia de pestaña, bloquea el celular), pausamos
+            bgMusic.pause();
+        } else {
+            // Si regresa a la página, reanudamos si ya había empezado
+            if (bgMusic.currentTime > 0) {
+                bgMusic.play().catch(e => console.log("Audio bloqueado al regresar:", e));
+            }
+        }
+    });
 });
